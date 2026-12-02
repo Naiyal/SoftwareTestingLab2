@@ -1,0 +1,31 @@
+package com.lab;
+import com.lab.util.*; 
+import com.lab.trigonometry.*; 
+import com.lab.logarithm.*; 
+import com.lab.system.*;
+import java.nio.file.*; 
+public class App { public static void main(String[] args)
+    throws Exception{double step=args.length>0?Double.parseDouble(args[0]):0.01;
+MathFunction sin=new Sin();
+MathFunction ln=new Ln();
+MathFunction cos=new Cos(sin);
+MathFunction tan=new Tan(sin,cos);
+MathFunction cot=new Cot(sin,cos);
+MathFunction sec=new Sec(cos);
+MathFunction csc=new Csc(sin);
+MathFunction log2=new Log2(ln);
+MathFunction log3=new Log3(ln);
+MathFunction log5=new Log5(ln);
+MathFunction equationsystem=new EquationSystem(sin,cos,tan,cot,sec,csc,ln,log2,log3,log5);
+CsvExporter.export(sin,Path.of("csv/Sin.csv"),-10,10,step,1e-12);
+CsvExporter.export(ln,Path.of("csv/Ln.csv"),0.01,10,step,1e-12);
+CsvExporter.export(cos,Path.of("csv/Cos.csv"),-10,10,step,1e-12);
+CsvExporter.export(tan,Path.of("csv/Tan.csv"),-10,10,step,1e-12);
+CsvExporter.export(cot,Path.of("csv/Cot.csv"),-10,10,step,1e-12);
+CsvExporter.export(sec,Path.of("csv/Sec.csv"),-10,10,step,1e-12);
+CsvExporter.export(csc,Path.of("csv/Csc.csv"),-10,10,step,1e-12);
+CsvExporter.export(log2,Path.of("csv/Log2.csv"),0.01,10,step,1e-12);
+CsvExporter.export(log3,Path.of("csv/Log3.csv"),0.01,10,step,1e-12);
+CsvExporter.export(log5,Path.of("csv/Log5.csv"),0.01,10,step,1e-12);
+CsvExporter.export(equationsystem,Path.of("csv/EquationSystem.csv"),-10,10,step,1e-12);
+}}

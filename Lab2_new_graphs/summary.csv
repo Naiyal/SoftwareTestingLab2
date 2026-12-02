@@ -1,0 +1,5 @@
+stage,points,finite,undefined,max_abs_error,failures
+stage-01.csv,28,22,6,2.220446049250313e-16,0
+stage-02.csv,28,22,6,2.220446049250313e-16,0
+stage-03.csv,28,22,6,2.3283064365386963e-10,0
+stage-04.csv,28,22,6,2.153683453798294e-09,0
